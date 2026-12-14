@@ -32,7 +32,7 @@ export const SITE = {
     },
     {
       "title": "Hardware, and systems that can’t fail",
-      "body": "I built a MIDI violin of my own, and hardware was part of my CS degree. Before that, three years operating Iron Dome, still in reserves."
+      "body": "An Arduino MIDI violin that took 3rd place at a hackathon, and hardware in my CS degree. Before that, three years operating Iron Dome, still in reserves."
     }
   ],
   "workTitle": "Shipped",
@@ -50,6 +50,11 @@ export const SITE = {
       "title": "Temporal Code Exchange project",
       "meta": "Go, Python and TypeScript workers in one workflow · featured by Temporal",
       "href": "https://temporal.io/code-exchange/cross-language-data-processing-service-with-temporal"
+    },
+    {
+      "title": "MIDI violin, hackathon 3rd place",
+      "meta": "Arduino Uno and C · a SoftPot strip on the fingerboard bends pitch, a rotary encoder is the bow, MIDI out to a DAW with vibrato and glissando · 24 hours, Afeka × Rimon",
+      "href": "https://github.com/Ilan-Bondarevsky/midi_violin_hackathon"
     },
     {
       "title": "AI video tools for Keshet (V1)",
