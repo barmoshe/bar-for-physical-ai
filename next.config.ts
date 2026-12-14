@@ -13,7 +13,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 //   Note: basePath does NOT rewrite plain <a href> strings, so link the CV via
 //   `${NEXT_PUBLIC_BASE_PATH ?? ''}` (see src/marketing/physicalai/PhysicalaiApp.tsx).
 const isPages = process.env.GH_PAGES === "1";
-const basePath = "/bar-for-physicalai";
+const basePath = "/bar-for-physical-ai";
 
 const nextConfig: NextConfig = {
   // This app is cloned next to bar_builds, which has lockfiles higher up. Pin
