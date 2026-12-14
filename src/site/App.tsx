@@ -69,7 +69,16 @@ export default function App() {
           <h2 className="bf-h2" id="work-h">{SITE.workTitle}</h2>
           <div className="bf-work">
             {SITE.work.map((w) =>
-              w.href ? (
+              "img" in w && w.img ? (
+                <a key={w.title} className="bf-has-img" href={w.href}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + w.img} alt={w.alt} width={120} height={160} loading="lazy" />
+                  <span className="bf-work-x">
+                    <span className="bf-work-t">{w.title}</span>
+                    <span className="bf-work-m">{w.meta}</span>
+                  </span>
+                </a>
+              ) : w.href ? (
                 <a key={w.title} href={w.href}>
                   <span className="bf-work-t">{w.title}</span>
                   <span className="bf-work-m">{w.meta}</span>

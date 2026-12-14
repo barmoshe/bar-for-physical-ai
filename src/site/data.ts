@@ -54,7 +54,9 @@ export const SITE = {
     {
       "title": "MIDI violin, hackathon 3rd place",
       "meta": "Arduino Uno and C · a SoftPot strip on the fingerboard bends pitch, a rotary encoder is the bow, MIDI out to a DAW with vibrato and glissando · 24 hours, Afeka × Rimon",
-      "href": "https://github.com/Ilan-Bondarevsky/midi_violin_hackathon"
+      "href": "https://github.com/Ilan-Bondarevsky/midi_violin_hackathon",
+      "alt": "The MIDI violin: a SoftPot strip on the fingerboard and a rotary encoder on the body, wired to an Arduino",
+      "img": "/work/midi-violin.jpg"
     },
     {
       "title": "AI video tools for Keshet (V1)",
