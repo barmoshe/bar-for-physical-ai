@@ -9,7 +9,7 @@ export const SITE = {
   "hero": {
     "eyebrow": "AI Engineer · Physical AI",
     "title": "AI that helps engineers find what went wrong, and fix it faster.",
-    "lead": "I build agents and pipelines end to end: retrieval over a large media catalogue, an MCP server a clinic’s Claude books rooms through, durable workflows across three languages. Hardware is new to me; complex systems that must keep working are not."
+    "lead": "I build agents and pipelines end to end: retrieval over a large media catalogue, an MCP server a clinic’s Claude books rooms through, durable workflows across three languages. I like problems where a failure has to be understood, not guessed."
   },
   "trust": "Freelance full-stack and AI developer (Bar Builds) · primary engineer at Joomsy · four years on the customer side at Wochit · B.Sc. CS, Afeka",
   "flow": [
@@ -31,8 +31,8 @@ export const SITE = {
       "body": "A multi-language Temporal workflow featured by Temporal; a production video render pipeline; Kubernetes, Terraform and cloud deploys I run myself."
     },
     {
-      "title": "Close to critical systems",
-      "body": "Three years operating Iron Dome in the IDF, still in reserves. I like systems where a failure has to be understood, not guessed."
+      "title": "Hardware, and systems that can’t fail",
+      "body": "I built a MIDI violin of my own, and hardware was part of my CS degree. Before that, three years operating Iron Dome, still in reserves."
     }
   ],
   "workTitle": "Shipped",
