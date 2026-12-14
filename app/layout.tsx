@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Outfit } from "next/font/google";
 import "@/src/site/marketing-base.css";
-import "@/src/site/site.css";
-import "@/src/site/tokens.css";
+import "@/src/site/brand.css";
 
 const f0 = Outfit({ subsets: ["latin"], weight: ["400","500","600","700"], variable: "--bf-font", display: "swap" });
 
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: { title: "Bar Moshe, AI Engineer for a physical AI team", description: "AI and full-stack engineer applying to a stealth physical AI startup.", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#0b0b0b" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

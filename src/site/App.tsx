@@ -1,108 +1,123 @@
-import { buildMailtoHref, buildWhatsAppHref } from "@/src/lib/contact";
+import { buildMailtoHref, buildWhatsAppHref, contactEmail } from "@/src/lib/contact";
 import { SITE } from "./data";
+import GearScene from "./GearScene";
+import { GearLine } from "./GearLine";
+import EmailButton from "./EmailButton";
 
-// One-page application site for Bar Moshe, generated from data.ts by
-// bar_builds/jobs/applications-2026-12-13/make-page.mjs. Copy is factual,
-// first person, sourced from bar_builds/jobs/cv.md. Not affiliated with the company.
+// One-page application site for Bar Moshe, built by hand in the team's own look:
+// their LinkedIn covers (black with a glossy coral gear; coral with a black line gear,
+// "On a mission to help hardware engineers / Build Better Products, Faster").
+// Copy lives in data.ts (bar_builds/jobs/applications-2026-12-13/pages.mjs, entry
+// "physical-ai"). Do not re-run make-page.mjs for this site: it overwrites this file.
 const CV_HREF = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + SITE.cv;
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-function Flow() {
-  const n = SITE.flow.length;
-  const xs = SITE.flow.map((_, i) => Math.round((60 + (i * 280) / (n - 1)) * 100) / 100);
-  return (
-    <svg viewBox="0 0 400 300" aria-hidden="true" className="bf-flow">
-      <rect x="6" y="6" width="388" height="288" rx="18" className="bf-flow-frame" />
-      <text x="28" y="44" className="bf-flow-cap">{SITE.flowCaption}</text>
-      <path d={`M ${xs[0]} 160 L ${xs[n - 1]} 160`} className="bf-flow-line" />
-      {SITE.flow.map((label, i) => (
-        <g key={label}>
-          <circle cx={xs[i]} cy={160} r={i === n - 1 ? 22 : 15} className={i === n - 1 ? "bf-node bf-node-end" : "bf-node"} />
-          <text x={xs[i]} y={i % 2 ? 214 : 118} textAnchor="middle" className="bf-flow-label">{label}</text>
-        </g>
-      ))}
-      <text x="372" y="268" textAnchor="end" className="bf-flow-sig">bar for {SITE.companyShort}</text>
-    </svg>
-  );
-}
+type Work = { title: string; meta: string; href?: string; img?: string; alt?: string };
 
 export default function App() {
-  const waHref = buildWhatsAppHref(`Hi Bar, saw your page for ${SITE.company}. Let's talk about the ${SITE.role} role.`);
-  const mailHref = buildMailtoHref(`Bar Moshe, ${SITE.role} at ${SITE.company}`);
-  return (
-    <div className="bf-root" lang={SITE.lang} dir={SITE.dir}>
-      <a className="bf-skip" href="#main">{SITE.t.skip}</a>
-      <header className="bf-wrap">
-        <nav className="bf-nav" aria-label="Primary">
-          <span className="bf-wordmark">bar <span>for {SITE.companyShort}</span></span>
-          <a className="bf-btn" href={CV_HREF}>{SITE.t.cv}</a>
-        </nav>
-      </header>
-      <main id="main">
-        <section className="bf-wrap bf-hero">
-          <div>
-            <p className="bf-eyebrow">{SITE.hero.eyebrow}</p>
-            <h1>{SITE.hero.title}</h1>
-            <p className="bf-lead">{SITE.hero.lead}</p>
-            <div className="bf-cta">
-              <a className="bf-btn" href={waHref}>WhatsApp</a>
-              <a className="bf-ghost" href={mailHref}>Email</a>
-              <a className="bf-ghost" href={CV_HREF}>{SITE.t.cv}</a>
-            </div>
-            <p className="bf-trust">{SITE.trust}</p>
-          </div>
-          <Flow />
-        </section>
+  const waHref = buildWhatsAppHref(`Hi Bar, saw your page. Let's talk about the ${SITE.role} role.`);
+  const mailHref = buildMailtoHref(`Bar Moshe, ${SITE.role}`);
+  const work = SITE.work as Work[];
+  const featured = work.filter((w) => w.img);
+  const rest = work.filter((w) => !w.img);
 
-        <section className="bf-wrap bf-section" aria-labelledby="fit-h">
-          <h2 className="bf-h2" id="fit-h">{SITE.fitTitle}</h2>
-          <div className="bf-grid">
+  return (
+    <div className="pa-root">
+      <a className="pa-skip" href="#main">{SITE.t.skip}</a>
+
+      <section className="pa-hero" aria-labelledby="hero-h">
+        <GearScene className="pa-scene" />
+        <header className="pa-wrap pa-nav">
+          <span className="pa-mark">bar <span>for physical AI</span></span>
+          <a className="pa-btn pa-btn-sm" href={CV_HREF}>{SITE.t.cv}</a>
+        </header>
+        <div className="pa-wrap pa-hero-body" id="main">
+          <div className="pa-banner">
+            <p className="pa-kicker">Bar Moshe · AI Engineer</p>
+            <h1 id="hero-h">{SITE.hero.title}</h1>
+          </div>
+          <p className="pa-lead">{SITE.hero.lead}</p>
+          <div className="pa-ctas">
+            <a className="pa-btn" href={waHref}>WhatsApp</a>
+            <EmailButton href={mailHref} email={contactEmail} className="pa-ghost">Email</EmailButton>
+            <a className="pa-ghost" href={CV_HREF}>{SITE.t.cv}</a>
+          </div>
+          <p className="pa-trust">{SITE.trust}</p>
+        </div>
+      </section>
+
+      <section className="pa-band" aria-labelledby="fit-h">
+        <GearLine className="pa-band-gear pa-band-gear-a" />
+        <GearLine className="pa-band-gear pa-band-gear-b" />
+        <div className="pa-wrap">
+          <div className="pa-banner pa-banner-ink">
+            <p className="pa-kicker">{SITE.hero.eyebrow}</p>
+            <h2 id="fit-h">{SITE.fitTitle}</h2>
+          </div>
+          <div className="pa-cards">
             {SITE.cards.map((c) => (
-              <article className="bf-card" key={c.title}>
+              <article key={c.title} className="pa-card">
                 <h3>{c.title}</h3>
                 <p>{c.body}</p>
               </article>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="bf-wrap bf-section" aria-labelledby="work-h">
-          <h2 className="bf-h2" id="work-h">{SITE.workTitle}</h2>
-          <div className="bf-work">
-            {SITE.work.map((w) =>
-              "img" in w && w.img ? (
-                <a key={w.title} className="bf-has-img" href={w.href}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + w.img} alt={w.alt} width={120} height={160} loading="lazy" />
-                  <span className="bf-work-x">
-                    <span className="bf-work-t">{w.title}</span>
-                    <span className="bf-work-m">{w.meta}</span>
-                  </span>
-                </a>
-              ) : w.href ? (
-                <a key={w.title} href={w.href}>
-                  <span className="bf-work-t">{w.title}</span>
-                  <span className="bf-work-m">{w.meta}</span>
+      <section className="pa-wrap pa-work" aria-labelledby="work-h">
+        <div className="pa-banner pa-banner-ink">
+          <p className="pa-kicker">Things I built</p>
+          <h2 id="work-h">{SITE.workTitle}</h2>
+        </div>
+        <div className="pa-work-grid">
+          {featured.map((w) => (
+            <a key={w.title} className="pa-feature" href={w.href}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={BASE + w.img} alt={w.alt ?? ""} width={640} height={1684} loading="lazy" />
+              <span className="pa-feature-x">
+                <span className="pa-tag">Hardware</span>
+                <span className="pa-work-t">{w.title}</span>
+                <span className="pa-work-m">{w.meta}</span>
+                <span className="pa-more">The code on GitHub</span>
+              </span>
+            </a>
+          ))}
+          <div className="pa-list">
+            {rest.map((w) =>
+              w.href ? (
+                <a key={w.title} className="pa-row" href={w.href}>
+                  <span className="pa-work-t">{w.title}</span>
+                  <span className="pa-work-m">{w.meta}</span>
                 </a>
               ) : (
-                <div key={w.title}>
-                  <span className="bf-work-t">{w.title}</span>
-                  <span className="bf-work-m">{w.meta}</span>
+                <div key={w.title} className="pa-row">
+                  <span className="pa-work-t">{w.title}</span>
+                  <span className="pa-work-m">{w.meta}</span>
                 </div>
               ),
             )}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="bf-wrap bf-section bf-close" aria-labelledby="close-h">
-          <h2 className="bf-h2" id="close-h">{SITE.close}</h2>
-          <div className="bf-cta">
-            <a className="bf-btn" href={waHref}>WhatsApp</a>
-            <a className="bf-ghost" href={mailHref}>1barmoshe1@gmail.com</a>
+      <section className="pa-close" aria-labelledby="close-h">
+        <GearLine className="pa-close-gear" line="#ec7a68" ground="#0b0b0b" width={0.04} />
+        <div className="pa-wrap">
+          <div className="pa-banner">
+            <p className="pa-kicker">Tel Aviv · happy to grab a coffee</p>
+            <h2 id="close-h">{SITE.close}</h2>
           </div>
-        </section>
-      </main>
-      <footer className="bf-foot">
-        <div className="bf-wrap">{SITE.t.foot}</div>
+          <div className="pa-ctas">
+            <a className="pa-btn" href={waHref}>WhatsApp</a>
+            <EmailButton href={mailHref} email={contactEmail} className="pa-ghost">{contactEmail}</EmailButton>
+            <a className="pa-ghost" href={CV_HREF}>{SITE.t.cv}</a>
+          </div>
+        </div>
+      </section>
+
+      <footer className="pa-wrap pa-foot">
+        <p>Built by Bar Moshe as part of an application. Not affiliated with or endorsed by the company. The gear is drawn after the team&apos;s LinkedIn covers.</p>
       </footer>
     </div>
   );
